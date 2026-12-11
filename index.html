@@ -5801,8 +5801,33 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
   function catatTunda(){ditutup=true}   /* hanya untuk kunjungan ini; dibuka lagi nanti, pengingat muncul lagi */
   function tutup(){if(kotak){kotak.remove();kotak=null}}
   function ios(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
-  function tampil(modeIos){
+  /* Browser yang benar-benar mengirim 'beforeinstallprompt' (Chrome, Edge, Samsung Internet, Opera). Browser bawaan HP seperti
+     Vivo, UC, Xiaomi/MIUI, Oppo/HeyTap, Huawei, Firefox, dll. TIDAK mengirimnya -> untuk mereka dipakai petunjuk manual. */
+  function nativeOK(){
+    var u=navigator.userAgent||'';
+    if(ios())return false;
+    if(/VivoBrowser|vivo|UCBrowser|UCWEB|MiuiBrowser|XiaoMi|HeyTapBrowser|OppoBrowser|HuaweiBrowser|HMSCore|MZBrowser|QQBrowser|Quark|baidu|Puffin|Silk|DuckDuckGo|Firefox|FxiOS/i.test(u))return false;
+    return /Chrome\/|Chromium\/|SamsungBrowser|Edg\/|OPR\//.test(u);
+  }
+  function caraManual(){
+    var u=navigator.userAgent||'',hp=/android|mobile|iphone|ipad|ipod/i.test(u);
+    if(ios()){
+      if(/CriOS|FxiOS|EdgiOS|OPiOS/i.test(u))return 'Caranya: ketuk ikon <b>Bagikan</b> (atau menu <b>\u22EF</b>), lalu pilih <b>Tambahkan ke Layar Utama</b>. Jika tidak ada, buka halaman ini di <b>Safari</b>.';
+      return 'Caranya: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>Tambahkan ke Layar Utama</b>.';
+    }
+    if(hp)return 'Caranya: ketuk <b>menu browser</b> (ikon <b>\u22EE</b> atau <b>\u2261</b>), lalu pilih <b>Pasang aplikasi</b>, <b>Tambahkan ke layar utama</b>, atau <b>Tambah ke desktop</b>.';
+    if(/Firefox/i.test(u))return 'Firefox di komputer belum menyediakan pemasangan aplikasi web. Buka halaman ini di <b>Chrome</b> atau <b>Edge</b>, lalu klik ikon <b>Pasang</b> di ujung kanan bilah alamat.';
+    if(/Macintosh/i.test(u)&&/Safari/i.test(u)&&!/Chrome|Chromium/i.test(u))return 'Caranya: di menu <b>Berkas</b> Safari, pilih <b>Tambahkan ke Dock</b> (macOS Sonoma ke atas).';
+    return 'Caranya: buka <b>menu browser</b>, lalu cari <b>Pasang aplikasi</b> atau <b>Tambahkan ke layar utama</b>.';
+  }
+  /* mode petunjuk manual tidak bisa tahu apakah sudah terpasang -> setelah "Mengerti", diam selama 30 hari.
+     Kunci memuat alamat folder aplikasi supaya aplikasi lain di domain yang sama tidak ikut terdiam. */
+  var kunciMan='instalMan:'+location.pathname.replace(/[^\/]*$/,'');
+  function manualDiam(){try{var t=+localStorage.getItem(kunciMan)||0;return t&&Date.now()-t<30*864e5}catch(e){return false}}
+  function manualCatat(){try{localStorage.setItem(kunciMan,String(Date.now()))}catch(e){}}
+  function tampil(modeIos){   /* modeIos: false = tombol Pasang asli; true = petunjuk manual (iOS & browser tanpa dialog pasang) */
     if(kotak||sudahTerpasang()||ditunda())return;
+    if(modeIos&&manualDiam())return;
     var css=document.createElement('style');
     css.textContent='#ajakInstal{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}'
      +'#ajakInstal .kt{pointer-events:auto;width:100%;max-width:440px;box-sizing:border-box;padding:16px 18px;border-radius:18px;color:#fff;border:3px solid transparent;background:linear-gradient(160deg,#2d1066,#12072e) padding-box,linear-gradient(90deg,#ff5fd2,#ffd23f,#4de1ff,#ff5fd2,#ffd23f,#4de1ff,#ff5fd2) border-box;background-size:100% 100%,300% 100%;box-shadow:0 0 20px rgba(255,95,210,.55),0 0 44px rgba(255,210,63,.28),0 10px 30px rgba(0,0,0,.55);animation:ajkNaik .35s ease-out,ajkGeser 5s linear infinite,ajkNyala 2.4s ease-in-out infinite}'
@@ -5836,12 +5861,13 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
     kotak.id='ajakInstal';
     kotak.innerHTML='<div class="kt" role="dialog" aria-label="Pasang aplikasi"><div class="jd"><img src="logo/ikon-192.png" alt=""><div><b>Pasang aplikasi Silsilah Bani Isbadar</b><span class="ket">Pasang sekali, manfaatnya terasa setiap hari:</span></div></div>'
       +'<ul><li><b>Link tidak hilang</b> — ikon tetap ada di layar utama</li><li><b>Buka lebih cepat</b></li><li><b>Tampilan layar penuh</b>, tanpa bilah browser</li><li><b>Data &amp; pengaturan aman</b>, tidak terhapus otomatis</li><li><b>Tetap bisa dibuka tanpa internet</b> (silsilah)</li></ul>'
-      +(modeIos?'<div class="cara">Caranya: ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>Tambahkan ke Layar Utama</b>.</div>':'')
+      +(modeIos?'<div class="cara">'+caraManual()+'</div>':'')
       +'<div class="bt"><button type="button" class="tdk">Nanti</button><button type="button" class="ya">'+(modeIos?'Mengerti':'Pasang')+'</button></div></div>';
+    if(modeIos)kotak.dataset.m='1';
     document.body.appendChild(kotak);
     kotak.querySelector('.tdk').onclick=function(){catatTunda();tutup()};
     kotak.querySelector('.ya').onclick=function(){
-      if(modeIos){catatTunda();tutup();return}
+      if(modeIos){manualCatat();catatTunda();tutup();return}
       var p=tawar;tawar=null;tutup();
       if(!p)return;
       p.prompt();
@@ -5850,12 +5876,15 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
   }
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();tawar=e;
+    if(kotak&&kotak.dataset.m)tutup();   /* dialog pasang asli akhirnya tersedia: ganti petunjuk manual */
     clearTimeout(tunda);tunda=setTimeout(function(){tampil(false)},2500);
   });
   window.addEventListener('appinstalled',function(){tawar=null;tutup();catatTunda()});
   window.addEventListener('load',function(){
-    if(ios()&&!sudahTerpasang()&&/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent)){
-      setTimeout(function(){tampil(true)},2500);
+    if(!sudahTerpasang()){
+      if(ios())setTimeout(function(){tampil(true)},2500);
+      /* browser yang tak pernah mengirim beforeinstallprompt (Vivo Browser, UC, MIUI, Firefox, dll.): tampilkan petunjuk manual */
+      else if(!nativeOK())setTimeout(function(){if(!tawar&&!kotak)tampil(true)},3000);
     }
     /* Service worker (butuh HTTPS atau localhost) */
     if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
