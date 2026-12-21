@@ -2,7 +2,7 @@
    - Halaman & berkas situs sendiri -> jaringan dulu (data silsilah selalu terbaru), cadangan dari cache saat offline.
    - Pustaka D3 (d3js.org)          -> cache dulu, supaya tetap jalan tanpa internet.
    Naikkan VERSI setiap ada perubahan agar cache lama dibuang. */
-var VERSI = 'bi-v17';
+var VERSI = 'bi-v18';
 var INTI = ['./', 'index.html', 'manifest.webmanifest', 'logo/ikon-192.png', 'logo/ikon-512.png'];
 var D3 = 'https://d3js.org/d3.v7.min.js';
 
@@ -27,6 +27,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var r = e.request;
   if (r.method !== 'GET') return;
+  if (/\.mp3$/i.test(new URL(r.url).pathname)) return;   /* lagu: langsung dari jaringan */
   var u = new URL(r.url);
 
   if (r.url === D3) {                       /* D3: cache dulu */

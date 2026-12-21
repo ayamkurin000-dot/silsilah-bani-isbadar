@@ -6153,5 +6153,63 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
 })();
 </script>
 <!-- ===== END TOMBOL KALENDER PASARAN JAWA ===== -->
+<!-- ===== LAGU & SPEKTRUM KARTU HJ. NOORCHOSIJAH ===== -->
+<script>
+(function(){
+  /* kiri: nama persis di kartu, kanan: berkas lagu (cadangan: berkas yang sama di folder utama) */
+  var NAMA='HJ. NOORCHOSIJAH', BERKAS=['lagu/noorchosijah.mp3','noorchosijah.mp3'];
+  var NS='http://www.w3.org/2000/svg', BAR=30, audio=new Audio(), aktif=false, ke=0, raf=0, ac=null, an=null, data=null, g=null, tinggi=[];
+  function kartu(){
+    var n=document.querySelectorAll('#chart-container g.node'),i,d;
+    for(i=n.length-1;i>=0;i--){d=n[i].__data__; if(d&&d.data&&d.data.name===NAMA)return n[i]}
+    return null;
+  }
+  function pasang(){ /* analisis suara; bila tidak didukung, spektrum tetap bergerak sebagai animasi */
+    if(ac){if(ac.state!=='running')ac.resume();return}
+    var A=window.AudioContext||window.webkitAudioContext; if(!A||!/^https?:$/.test(location.protocol))return;
+    try{ac=new A(); var src=ac.createMediaElementSource(audio); an=ac.createAnalyser(); an.fftSize=512; an.smoothingTimeConstant=.5;
+      src.connect(an); an.connect(ac.destination); data=new Uint8Array(an.frequencyBinCount); ac.resume()}catch(e){an=null}
+  }
+  function gambar(t){
+    raf=requestAnimationFrame(gambar);
+    var el=kartu(); if(!el)return;
+    var dm=cardDims(el.__data__), i;
+    if(!g){g=document.createElementNS(NS,'g'); g.setAttribute('pointer-events','none'); g.setAttribute('aria-hidden','true');
+      for(i=0;i<BAR;i++){var r=document.createElementNS(NS,'rect'); r.setAttribute('rx',2); r.setAttribute('fill','hsl('+Math.round(i*300/(BAR-1))+',95%,55%)'); r.setAttribute('stroke','#fff'); r.setAttribute('stroke-width',.6); g.appendChild(r)}}
+    if(g.parentNode!==el||el.lastChild!==g)el.appendChild(g);
+    if(an)an.getByteFrequencyData(data);
+    var pinggir=Math.min(24,dm.w*.1), lebar=(dm.w-2*pinggir)/BAR, dasar=dm.h/2-3;
+    for(i=0;i<BAR;i++){
+      var v=an?Math.pow(data[Math.round(2*Math.pow(90,i/(BAR-1)))]/255,1.6):.4+.3*Math.sin(t/140+i*.7)+.2*Math.sin(t/90+i*1.9);
+      v=Math.max(0,Math.min(1,v)); tinggi[i]=Math.max(v,(tinggi[i]||0)*.82);
+      var h=Math.max(2,tinggi[i]*dm.h*.42), b=g.childNodes[i];
+      b.setAttribute('x',pinggir+i*lebar); b.setAttribute('width',lebar*.7); b.setAttribute('y',dasar-h); b.setAttribute('height',h);
+    }
+  }
+  function bersih(){cancelAnimationFrame(raf); raf=0; if(g&&g.parentNode)g.parentNode.removeChild(g)}
+  function henti(){aktif=false; audio.pause(); bersih()}
+  function info(teks){
+    var k=document.createElement('div'); k.textContent=teks; k.setAttribute('role','status');
+    k.style.cssText='position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:20005;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;text-align:center;max-width:90vw';
+    document.body.appendChild(k); setTimeout(function(){k.remove()},3500);
+  }
+  function main(){var p=audio.play(); if(p&&p.catch)p.catch(function(){})}
+  audio.addEventListener('playing',function(){if(aktif&&!raf)raf=requestAnimationFrame(gambar)});
+  audio.addEventListener('pause',bersih);
+  audio.addEventListener('ended',henti);
+  audio.addEventListener('error',function(){
+    if(!aktif)return;
+    if(++ke<BERKAS.length){audio.src=BERKAS[ke];main();return}
+    henti(); info('Lagu noorchosijah.mp3 belum bisa diputar');
+  });
+  /* ketuk kartu = putar, ketuk lagi = berhenti (buka/tutup cabang tetap seperti biasa) */
+  document.addEventListener('click',function(e){
+    var n=e.target.closest&&e.target.closest('g.node'), d=n&&n.__data__;
+    if(!d||!d.data||d.data.name!==NAMA)return;
+    if(aktif){henti();return}
+    aktif=true; ke=0; pasang(); audio.src=BERKAS[0]; main();
+  },true);
+})();
+</script>
 </body>
 </html>
