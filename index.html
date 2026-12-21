@@ -5893,5 +5893,267 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
   });
 })();
 </script>
+<!-- ===== TOMBOL KALENDER 3D (kiri atas, di bawah header): CARI HARI & PASARAN JAWA DARI TANGGAL LAHIR ===== -->
+<style>
+#wtnFab{position:fixed;left:14px;top:80px;z-index:9990;width:56px;height:62px;padding:0;border:none;background:none;cursor:pointer;
+  filter:drop-shadow(0 5px 5px rgba(60,45,20,.30));transition:transform .2s ease,filter .2s ease;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+#wtnFab svg{display:block;width:56px;height:62px;overflow:visible}
+#wtnFab:hover{transform:translateY(-2px) rotate(-3deg);filter:drop-shadow(0 8px 8px rgba(60,45,20,.34))}
+#wtnFab:active{transform:translateY(1px) scale(.95)}
+#wtnFab:focus-visible{outline:3px solid #16a34a;outline-offset:3px;border-radius:12px}
+@media (min-width:641px){#gen-legend,#chat-panel{left:78px !important}}
+@media (max-width:640px){#wtnFab{left:8px;width:50px;height:55px}#wtnFab svg{width:50px;height:55px}}
+@media (prefers-reduced-motion:reduce){#wtnFab,#wtnFab:hover,#wtnFab:active{transition:none;transform:none}}
+
+
+/* ===== jendela pasaran: badan alat penghitung tasbih digital (plastik hitam-logam 3D, baut, layar LCD) ===== */
+#wtnBd{position:fixed;inset:0;z-index:20010;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,6,.72);color-scheme:dark;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+#wtnBd.open{display:flex}
+#wtnWrap{width:min(100%,390px);filter:drop-shadow(0 16px 24px rgba(0,0,0,.65));animation:wtnIn .26s ease-out}
+@keyframes wtnIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#wtnWrap{animation:none}}
+#wtnCard{position:relative;color:#dfe3ea;border-radius:40px;
+  background:linear-gradient(165deg,#4a4f58 0%,#2a2d33 14%,#17191d 48%,#0d0e11 75%,#23262b 100%);
+  box-shadow:0 0 0 2px #050607,0 0 0 4px #7b818b,0 0 0 6px #2a2d33,0 0 0 7px #050607,inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 4px rgba(0,0,0,.85),inset 2px 0 2px rgba(255,255,255,.1),inset -2px 0 2px rgba(255,255,255,.06)}
+#wtnCard::before{content:'';position:absolute;inset:13px;border-radius:30px;pointer-events:none;
+  background:linear-gradient(180deg,#0e1013 0%,#1a1d22 100%);
+  box-shadow:inset 0 4px 9px rgba(0,0,0,.85),inset 0 -1px 2px rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.14)}
+#wtnCard::after{content:'';position:absolute;left:14%;right:14%;top:5px;height:5px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+#wtnCard .kr{position:absolute;width:14px;height:14px;pointer-events:none;overflow:visible}
+#wtnCard .k1{left:20px;top:20px}
+#wtnCard .k2{right:20px;top:20px;transform:rotate(60deg)}
+#wtnCard .k3{left:20px;bottom:20px;transform:rotate(-35deg)}
+#wtnCard .k4{right:20px;bottom:20px;transform:rotate(110deg)}
+#wtnBody{position:relative;max-height:92vh;overflow:auto;padding:38px 26px 32px}
+#wtnHd{text-align:center;margin-bottom:16px;padding:0 34px}
+#wtnHd b{display:block;font-size:16px;font-weight:800;letter-spacing:2.2px;color:#e3e7ee;text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.18)}
+#wtnHd small{display:block;margin-top:3px;font-size:11.5px;color:#9aa4b2;text-shadow:0 -1px 0 rgba(0,0,0,.9)}
+#wtnHd .dv{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;height:14px}
+#wtnHd .dv::before,#wtnHd .dv::after{content:'';flex:0 0 44px;height:3px;border-radius:999px;background:linear-gradient(180deg,#040506,#2b2e34);box-shadow:0 1px 0 rgba(255,255,255,.14),inset 0 1px 1px rgba(0,0,0,.9)}
+#wtnHd .dv i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f5 0%,#8b919b 42%,#1a1c20 100%);box-shadow:0 1px 2px rgba(0,0,0,.85),0 0 0 1px #050607}
+#wtnHd .dv i.tg{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#dbe7c4 0%,#97a781 45%,#2f3d20 100%)}
+#wtnX{position:absolute;right:26px;top:40px;width:32px;height:32px;border-radius:50%;border:1.5px solid #050607;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 35% 28%,#9aa0a9 0%,#4a4e56 48%,#1a1c20 100%);color:#ffd60a;font-size:21px;font-weight:700;line-height:1;font-family:Arial,sans-serif;
+  box-shadow:0 2px 3px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.6);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 0 6px rgba(255,214,10,.55)}
+#wtnX:active{transform:scale(.93);box-shadow:0 1px 1px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 2px 4px rgba(0,0,0,.7)}
+#wtnX:focus-visible{outline:2px solid #8fc06a;outline-offset:3px}
+.wg{display:grid}
+#wtnCard label{display:block;margin:0 0 5px;text-align:center;text-indent:1.2px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#a9b2bf;text-shadow:0 -1px 0 rgba(0,0,0,.95)}
+/* ===== layar penghitung tasbih digital: oval, bingkai hitam-logam 3D, LCD hijau-abu dengan angka gelap ===== */
+.wg{grid-template-columns:.95fr 1.5fr 1.05fr;gap:8px}
+#wtnCard .lcd{position:relative;height:50px;padding:5px;border-radius:999px;
+  background:linear-gradient(180deg,#8b9098 0%,#41454c 14%,#17191d 48%,#0c0d10 70%,#3b3f46 100%);
+  box-shadow:0 4px 6px rgba(20,10,0,.55),0 1px 1px rgba(0,0,0,.6),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.75),inset 1px 0 1px rgba(255,255,255,.12),inset -1px 0 1px rgba(255,255,255,.08)}
+#wtnCard .lcd::after{content:'';position:absolute;left:16%;right:16%;top:7px;height:36%;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.04))}
+#wtnCard .lcd.sel::before{content:'';position:absolute;right:17px;top:50%;margin-top:-2px;width:0;height:0;pointer-events:none;z-index:2;
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1f2b15;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
+#wtnCard .lcd select,#wtnCard .lcd input{display:block;width:100%;height:100%;box-sizing:border-box;margin:0;padding:0 24px;border:0;border-radius:999px;
+  -webkit-appearance:none;-moz-appearance:none;appearance:none;text-align:center;text-align-last:center;-moz-text-align-last:center;
+  font-family:'Courier New',Consolas,'Liberation Mono',monospace;font-size:16px;font-weight:800;letter-spacing:.6px;
+  color:#18240f;text-shadow:1px 1px 0 rgba(255,255,255,.22),-.5px -.5px 0 rgba(0,0,0,.18);
+  background:radial-gradient(ellipse at 50% 0%,#b4c39d 0%,rgba(180,195,157,0) 70%),linear-gradient(180deg,#8d9d76 0%,#a3b38d 50%,#97a781 100%);
+  box-shadow:inset 0 4px 6px rgba(0,0,0,.5),inset 0 -1px 2px rgba(255,255,255,.3),inset 3px 0 5px rgba(0,0,0,.2),inset -3px 0 5px rgba(0,0,0,.2)}
+#wtnCard .lcd input{padding:0 12px;-moz-appearance:textfield}
+#wtnCard .lcd select#wtnM{font-size:13.5px;letter-spacing:.2px}
+#wtnCard .lcd select#wtnD{padding:0 17px 0 7px}
+#wtnCard .lcd:has(#wtnD)::before{right:12px}
+#wtnCard .lcd input::-webkit-outer-spin-button,#wtnCard .lcd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#wtnCard .lcd input::placeholder{color:rgba(24,36,15,.38);text-shadow:none}
+#wtnCard .lcd select option{background:#c7d3b3;color:#18240f;font-family:inherit;font-weight:700}
+#wtnCard .lcd:focus-within{box-shadow:0 0 0 3px rgba(90,150,60,.45),0 4px 6px rgba(20,10,0,.55),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.75)}
+#wtnCard .lcd select:focus,#wtnCard .lcd input:focus{outline:none;border:0;
+  background:radial-gradient(ellipse at 50% 0%,#c3d1ac 0%,rgba(195,209,172,0) 70%),linear-gradient(180deg,#98a981 0%,#aebf98 50%,#a2b28c 100%);
+  box-shadow:inset 0 4px 6px rgba(0,0,0,.5),inset 0 -1px 2px rgba(255,255,255,.3),inset 3px 0 5px rgba(0,0,0,.2),inset -3px 0 5px rgba(0,0,0,.2)}
+@media (max-width:420px){#wtnCard .lcd select{font-size:12px;padding:0 24px 0 8px;letter-spacing:0}#wtnCard .lcd select#wtnD{padding:0 15px 0 5px;font-size:14px}#wtnCard .lcd select#wtnM{font-size:12px;letter-spacing:0}#wtnCard .lcd.sel::before{right:13px}#wtnCard .lcd:has(#wtnD)::before{right:10px}#wtnCard .lcd input{font-size:15px}}
+/* hasil: layar LCD besar; tombol warna pasaran (--sl/--sd) seperti tombol hitung tasbih */
+#wtnRes{position:relative;margin-top:24px;padding:6px;border-radius:30px;
+  background:linear-gradient(180deg,#8b9098 0%,#41454c 10%,#17191d 45%,#0c0d10 75%,#3b3f46 100%);
+  box-shadow:0 4px 6px rgba(0,0,0,.6),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.75)}
+#wtnRes .lcdIn{position:relative;padding:17px 10px 15px;text-align:center;border-radius:24px;overflow:hidden;color:#18240f;
+  font-family:'Courier New',Consolas,'Liberation Mono',monospace;
+  background:radial-gradient(ellipse at 50% 0%,#b4c39d 0%,rgba(180,195,157,0) 70%),linear-gradient(180deg,#8d9d76 0%,#a3b38d 50%,#97a781 100%);
+  box-shadow:inset 0 5px 8px rgba(0,0,0,.5),inset 0 -1px 2px rgba(255,255,255,.3),inset 4px 0 6px rgba(0,0,0,.2),inset -4px 0 6px rgba(0,0,0,.2)}
+#wtnRes .lcdIn::after{content:'';position:absolute;left:12%;right:12%;top:5px;height:14%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.02))}
+#wtnRes .rk{font-size:10.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;opacity:.72;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
+#wtnRes .rb{margin:5px 0 4px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:.5px;text-shadow:1px 1px 0 rgba(255,255,255,.22),-.5px -.5px 0 rgba(0,0,0,.2);word-break:break-word}
+#wtnRes .rd{font-size:14px;font-weight:700;letter-spacing:.4px;opacity:.85}
+#wtnRes .rd2{text-wrap:balance;margin:8px 10px 0;padding-top:7px;border-top:1px dashed rgba(24,36,15,.38);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:.2px;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
+#wtnSl{position:absolute;z-index:3;right:-8px;top:-20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease;
+  color:#fff;
+  background:radial-gradient(circle at 35% 28%,var(--sl,#c25580) 0%,var(--sd,#8a2f55) 100%);
+  box-shadow:0 0 0 3px #17191d,0 0 0 4.5px #7b818b,0 4px 6px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.4)}
+#wtnSl svg{position:relative;width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#wtnSl:active{transform:scale(.92)}
+#wtnSl:focus-visible{outline:2px solid #ffd60a;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){#wtnSl{transition:none}}
+#wtnSl::before{content:'';position:absolute;left:22%;right:22%;top:5px;height:30%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+#wtnRes.err .lcdIn{padding:15px 10px}
+#wtnRes.err .rb{font-size:14px;color:#6e160c;margin:0;opacity:.95}
+#wtnRes.err .rk,#wtnRes.err .rd,#wtnRes.err .rd2,#wtnRes.err #wtnSl{display:none}
+@media (max-width:420px){#wtnRes .rd2{font-size:12px;margin:8px 2px 0}#wtnBody{padding:36px 22px 28px}#wtnHd{padding:0 30px}#wtnRes .rb{font-size:22px}#wtnX{right:22px}}
+</style>
+
+<button type="button" id="wtnFab" aria-label="Cari hari dan pasaran Jawa dari tanggal lahir" title="Pasaran hari Jawa">
+  <svg viewBox="0 0 56 62" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="wcPg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6efdb"/><stop offset="1" stop-color="#e3d6b0"/></linearGradient>
+      <linearGradient id="wcHd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5d2a"/><stop offset=".16" stop-color="#5be08a"/><stop offset=".5" stop-color="#22a653"/><stop offset=".85" stop-color="#137a3a"/><stop offset="1" stop-color="#0a4d22"/></linearGradient>
+      <linearGradient id="wcRg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+      <linearGradient id="wcGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+      <clipPath id="wcClip"><rect x="3" y="7" width="50" height="46" rx="8"/></clipPath>
+    </defs>
+    <ellipse cx="28" cy="58.5" rx="20" ry="3" fill="#000" opacity=".16"/>
+    <rect x="3" y="11" width="50" height="46" rx="8" fill="#b6a673"/>
+    <rect x="3" y="7" width="50" height="46" rx="8" fill="url(#wcPg)" stroke="#1e293b" stroke-opacity=".3"/>
+    <g clip-path="url(#wcClip)">
+      <rect x="3" y="7" width="50" height="16" fill="url(#wcHd)"/>
+      <rect x="3" y="22.5" width="50" height="1" fill="#000" opacity=".22"/>
+      <rect x="8" y="9.5" width="40" height="5" rx="2.5" fill="url(#wcGl)"/>
+      <rect x="3" y="49.5" width="50" height="3.5" fill="#fff" opacity=".45"/>
+    </g>
+    <rect x="14.5" y="2" width="7" height="13" rx="3.5" fill="url(#wcRg)" stroke="#475569" stroke-width=".7"/>
+    <rect x="34.5" y="2" width="7" height="13" rx="3.5" fill="url(#wcRg)" stroke="#475569" stroke-width=".7"/>
+    <text id="wtnIkN" x="28" y="40" text-anchor="middle" font-size="19" font-weight="800" fill="#14532d" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">1</text>
+    <text id="wtnIkP" x="28" y="49.3" text-anchor="middle" font-size="7.2" font-weight="800" letter-spacing=".5" fill="#8a7a52" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">LEGI</text>
+  </svg>
+</button>
+
+
+<div id="wtnBd" role="dialog" aria-modal="true" aria-labelledby="wtnT">
+  <div id="wtnWrap">
+    <div id="wtnCard">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+        <radialGradient id="wtnScG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d5d9df"/><stop offset=".55" stop-color="#7d838d"/><stop offset="1" stop-color="#2d3036"/></radialGradient><symbol id="wtnKr" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.4" fill="url(#wtnScG)" stroke="#050607" stroke-width="1"/><path d="M3.2 7H10.8" stroke="#16181b" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      </defs></svg>
+      <svg class="kr k1" aria-hidden="true"><use href="#wtnKr"/></svg>
+      <svg class="kr k2" aria-hidden="true"><use href="#wtnKr"/></svg>
+      <svg class="kr k3" aria-hidden="true"><use href="#wtnKr"/></svg>
+      <svg class="kr k4" aria-hidden="true"><use href="#wtnKr"/></svg>
+      <div id="wtnBody">
+        <button type="button" id="wtnX" aria-label="Tutup">&times;</button>
+        <div id="wtnHd"><b id="wtnT">PASARAN HARI JAWA</b><small>Weton dari tanggal lahir</small><div class="dv" aria-hidden="true"><i></i><i class="tg"></i><i></i></div></div>
+        <div class="wg">
+          <div><label for="wtnD">Tanggal</label><div class="lcd sel"><select id="wtnD"></select></div></div>
+          <div><label for="wtnM">Bulan</label><div class="lcd sel"><select id="wtnM"></select></div></div>
+          <div><label for="wtnY">Tahun</label><div class="lcd"><input id="wtnY" type="number" inputmode="numeric" enterkeyhint="done" min="1600" max="2200" placeholder="1990"></div></div>
+        </div>
+        <div id="wtnRes" aria-live="polite">
+          <a id="wtnSl" href="https://ayamkurin000-dot.github.io/alquran4all/" target="_blank" rel="noopener noreferrer" aria-label="Buka Al-Qur'an 4 All" title="Al-Qur'an 4 All"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09C13.09 3.61 14.76 2.8 16.5 2.8 19.6 2.8 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg></a>
+          <div class="lcdIn"><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div><div class="rd2" id="wtnRh"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],
+      PSR=['Legi','Pahing','Pon','Wage','Kliwon'],
+      /* warna cap lilin per pasaran (hijau, merah muda, kuning, cyan, oranye: palet kartu silsilah, dibuat lebih tua) */
+      WARNA=['#3f9a5c','#c25580','#d6a21e','#2f9aa8','#d07a33'],
+      BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
+      YMIN=1600, YMAX=2200;
+  function $(i){return document.getElementById(i)}
+  var rh=$('wtnRh'), fab=$('wtnFab'), bd=$('wtnBd'), sd=$('wtnD'), sm=$('wtnM'), iy=$('wtnY'), res=$('wtnRes'), rb=$('wtnRb'), rd=$('wtnRd');
+  if(!fab||!bd)return;
+  /* pasaran Jawa: siklus 5 hari; acuan 1 Jan 1970 = Kamis Wage (17 Agu 1945 = Jumat Legi) */
+  function weton(y,m,d){
+    var t=new Date(0); t.setUTCFullYear(y,m,d); t.setUTCHours(0,0,0,0);
+    var n=Math.round(t.getTime()/86400000), p=(((n+3)%5)+5)%5;
+    return {hari:HARI[t.getUTCDay()], pasaran:PSR[p], idx:p};
+  }
+  /* tanggal Hijriah: acuan Umm al-Qura (paling dekat dengan Kalender Hijriah Indonesia Kemenag); cadangan: hitungan tabular */
+  var HJ=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal',"Dzulqa'dah",'Dzulhijjah'],
+      JW=['Sura','Sapar','Mulud','Bakda Mulud','Jumadilawal','Jumadilakhir','Rejeb','Ruwah','Pasa','Sawal','Sela','Besar'],
+      fmtU=null;
+  try{var fu=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',day:'numeric',month:'numeric',year:'numeric'});
+      if(/umalqura/.test(fu.resolvedOptions().calendar))fmtU=fu}catch(e){}
+  function tabular(n){
+    var EP=1948439.5, jd=Math.floor(n+2440587.5)+.5;
+    function ij(y,m,d){return d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+EP-1}
+    var yy=Math.floor((30*(jd-EP)+10646)/10631), mm=Math.min(12,Math.ceil((jd-(29+ij(yy,1,1)))/29.5)+1);
+    return {d:Math.floor(jd-ij(yy,mm,1))+1,m:mm-1,y:yy};
+  }
+  function hijri(y,m,d){
+    var t=new Date(0); t.setUTCFullYear(y,m,d); t.setUTCHours(0,0,0,0);
+    if(fmtU){
+      try{var o={}; fmtU.formatToParts(t).forEach(function(x){o[x.type]=x.value});
+        var r={d:parseInt(o.day,10),m:parseInt(o.month,10)-1,y:parseInt(o.year,10)};
+        if(r.d>0&&r.m>=0&&r.m<12&&r.y>0)return r}catch(e){}
+    }
+    return tabular(Math.round(t.getTime()/86400000));
+  }
+  function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+  function hex(a){return '#'+a.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?'0':'')+v.toString(16)}).join('')}
+  function gelap(h,k){var f=Math.pow(.7,k);return hex(rgb(h).map(function(v){return v*f}))}
+  function terang(h,k){var f=Math.pow(1/.7,k);return hex(rgb(h).map(function(v){return v*f}))}
+  function hariDlmBulan(y,m){return new Date(Date.UTC(y,m+1,0)).getUTCDate()}
+  function isiBulan(){sm.innerHTML=BLN.map(function(b,i){return '<option value="'+i+'">'+b+'</option>'}).join('')}
+  function isiHari(maks,pilih){
+    var h='',i; for(i=1;i<=maks;i++)h+='<option value="'+i+'">'+i+'</option>';
+    sd.innerHTML=h; sd.value=String(Math.min(pilih||1,maks));
+  }
+  function sesuaikanHari(){
+    var y=parseInt(iy.value,10), m=+sm.value, cur=+sd.value||1;
+    var maks=(y>=YMIN&&y<=YMAX)?hariDlmBulan(y,m):hariDlmBulan(2000,m);
+    if(sd.options.length!==maks)isiHari(maks,cur);
+  }
+  function hitung(){
+    var y=parseInt(iy.value,10), m=+sm.value, d=+sd.value;
+    if(!(y>=YMIN&&y<=YMAX)){
+      res.className='err'; rb.textContent='Isi tahun antara '+YMIN+' dan '+YMAX; rd.textContent=''; return;
+    }
+    var w=weton(y,m,d), c=WARNA[w.idx];
+    res.className=''; res.style.setProperty('--sl',terang(c,.3)); res.style.setProperty('--sd',gelap(c,.9));
+    rb.textContent=w.hari+' '+w.pasaran; rd.textContent=d+' '+BLN[m]+' '+y;
+    var h=hijri(y,m,d); rh.textContent=h.d+' '+HJ[h.m]+' / '+JW[h.m]+' '+h.y+'\u00a0H';
+  }
+  function pakaiHariIni(){
+    var n=new Date(); iy.value=n.getFullYear(); sm.value=String(n.getMonth());
+    isiHari(hariDlmBulan(n.getFullYear(),n.getMonth()),n.getDate()); hitung();
+  }
+  /* ikon kalender menampilkan tanggal & pasaran hari ini */
+  var ikTgl='';
+  function segarIkon(){
+    var n=new Date(), k=n.getFullYear()+'-'+n.getMonth()+'-'+n.getDate(); if(k===ikTgl)return; ikTgl=k;
+    var w=weton(n.getFullYear(),n.getMonth(),n.getDate());
+    $('wtnIkN').textContent=n.getDate(); $('wtnIkP').textContent=w.pasaran.toUpperCase();
+    fab.setAttribute('aria-label','Cari pasaran Jawa dari tanggal lahir. Hari ini '+w.hari+' '+w.pasaran);
+  }
+  /* tombol selalu tepat di bawah header (tinggi header bisa berubah di layar sempit) */
+  function posisi(){
+    var h=$('header'); if(!h)return;
+    fab.style.top=Math.round(h.getBoundingClientRect().bottom+8)+'px';
+  }
+  var opener=null;
+  function buka(){opener=document.activeElement; pakaiHariIni(); bd.classList.add('open'); sd.focus()}
+  function tutup(){bd.classList.remove('open'); pakaiHariIni(); if(opener&&opener.focus)opener.focus()}
+  isiBulan(); pakaiHariIni(); segarIkon(); posisi();
+  fab.addEventListener('click',buka);
+  $('wtnX').addEventListener('click',tutup);
+  bd.addEventListener('click',function(e){if(e.target===bd)tutup()});
+  document.addEventListener('keydown',function(e){
+    if(!bd.classList.contains('open'))return;
+    if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();tutup()}
+  });
+  sm.addEventListener('change',function(){sesuaikanHari();hitung()});
+  sd.addEventListener('change',hitung);
+  iy.addEventListener('input',function(){
+    sesuaikanHari();hitung();
+    /* tahun sudah 4 digit -> keyboard otomatis menutup supaya hasil terlihat penuh */
+    if(/^\d{4}$/.test(String(iy.value).trim()))iy.blur();
+  });
+  iy.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();iy.blur()}});
+  /* ketuk kotak tahun -> isinya langsung terhapus, tinggal ketik tahun baru (hasil lama tetap tampil sampai tahun baru diketik) */
+  iy.addEventListener('focus',function(){iy.value=''; sesuaikanHari()});
+  window.addEventListener('resize',posisi); window.addEventListener('orientationchange',posisi); window.addEventListener('load',posisi);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){segarIkon();posisi()}});
+  if(window.ResizeObserver&&$('header'))new ResizeObserver(posisi).observe($('header'));
+  setInterval(segarIkon,60000);
+})();
+</script>
+<!-- ===== END TOMBOL KALENDER PASARAN JAWA ===== -->
 </body>
 </html>
