@@ -5906,99 +5906,54 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
 @media (prefers-reduced-motion:reduce){#wtnFab,#wtnFab:hover,#wtnFab:active{transition:none;transform:none}}
 
 
-/* ===== jendela pasaran: badan alat penghitung tasbih digital (plastik hitam-logam 3D, baut, layar LCD) ===== */
-#wtnBd{position:fixed;inset:0;z-index:20010;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,8,6,.72);color-scheme:dark;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+/* ===== jendela pasaran: gulungan perkamen & kayu; --u = 1/100 lebar kartu ===== */
+#wtnBd{--u:min(calc((100vw - 20px)/100),calc((100vh - 24px)/86),4.3px);position:fixed;inset:0;z-index:20010;display:none;overflow:auto;padding:10px;background:rgba(20,10,2,.74);font-family:Georgia,'Noto Serif',serif}
 #wtnBd.open{display:flex}
-#wtnWrap{width:min(100%,390px);filter:drop-shadow(0 16px 24px rgba(0,0,0,.65));animation:wtnIn .26s ease-out}
+#wtnBd *{box-sizing:border-box}
+#wtnCard{position:relative;margin:auto;flex:none;width:calc(var(--u)*100);padding:calc(var(--u)*5) calc(var(--u)*9) calc(var(--u)*9);color:#3a1d05;animation:wtnIn .26s ease-out;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
 @keyframes wtnIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#wtnWrap{animation:none}}
-#wtnCard{position:relative;color:#dfe3ea;border-radius:40px;
-  background:linear-gradient(165deg,#4a4f58 0%,#2a2d33 14%,#17191d 48%,#0d0e11 75%,#23262b 100%);
-  box-shadow:0 0 0 2px #050607,0 0 0 4px #7b818b,0 0 0 6px #2a2d33,0 0 0 7px #050607,inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 4px rgba(0,0,0,.85),inset 2px 0 2px rgba(255,255,255,.1),inset -2px 0 2px rgba(255,255,255,.06)}
-#wtnCard::before{content:'';position:absolute;inset:13px;border-radius:30px;pointer-events:none;
-  background:linear-gradient(180deg,#0e1013 0%,#1a1d22 100%);
-  box-shadow:inset 0 4px 9px rgba(0,0,0,.85),inset 0 -1px 2px rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.14)}
-#wtnCard::after{content:'';position:absolute;left:14%;right:14%;top:5px;height:5px;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
-#wtnCard .kr{position:absolute;width:14px;height:14px;pointer-events:none;overflow:visible}
-#wtnCard .k1{left:20px;top:20px}
-#wtnCard .k2{right:20px;top:20px;transform:rotate(60deg)}
-#wtnCard .k3{left:20px;bottom:20px;transform:rotate(-35deg)}
-#wtnCard .k4{right:20px;bottom:20px;transform:rotate(110deg)}
-#wtnBody{position:relative;max-height:92vh;overflow:auto;padding:38px 26px 32px}
-#wtnHd{text-align:center;margin-bottom:16px;padding:0 34px}
-#wtnHd b{display:block;font-size:16px;font-weight:800;letter-spacing:2.2px;color:#e3e7ee;text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.18)}
-#wtnHd small{display:block;margin-top:3px;font-size:11.5px;color:#9aa4b2;text-shadow:0 -1px 0 rgba(0,0,0,.9)}
-#wtnHd .dv{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;height:14px}
-#wtnHd .dv::before,#wtnHd .dv::after{content:'';flex:0 0 44px;height:3px;border-radius:999px;background:linear-gradient(180deg,#040506,#2b2e34);box-shadow:0 1px 0 rgba(255,255,255,.14),inset 0 1px 1px rgba(0,0,0,.9)}
-#wtnHd .dv i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f5 0%,#8b919b 42%,#1a1c20 100%);box-shadow:0 1px 2px rgba(0,0,0,.85),0 0 0 1px #050607}
-#wtnHd .dv i.tg{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#dbe7c4 0%,#97a781 45%,#2f3d20 100%)}
-#wtnX{position:absolute;right:26px;top:40px;width:32px;height:32px;border-radius:50%;border:1.5px solid #050607;padding:0;cursor:pointer;
-  background:radial-gradient(circle at 35% 28%,#9aa0a9 0%,#4a4e56 48%,#1a1c20 100%);color:#ffd60a;font-size:21px;font-weight:700;line-height:1;font-family:Arial,sans-serif;
-  box-shadow:0 2px 3px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.6);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 0 6px rgba(255,214,10,.55)}
-#wtnX:active{transform:scale(.93);box-shadow:0 1px 1px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 2px 4px rgba(0,0,0,.7)}
-#wtnX:focus-visible{outline:2px solid #8fc06a;outline-offset:3px}
-.wg{display:grid}
-#wtnCard label{display:block;margin:0 0 5px;text-align:center;text-indent:1.2px;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#a9b2bf;text-shadow:0 -1px 0 rgba(0,0,0,.95)}
-/* ===== layar penghitung tasbih digital: oval, bingkai hitam-logam 3D, LCD hijau-abu dengan angka gelap ===== */
-.wg{grid-template-columns:.95fr 1.5fr 1.05fr;gap:8px}
-#wtnCard .lcd{position:relative;height:50px;padding:5px;border-radius:999px;
-  background:linear-gradient(180deg,#8b9098 0%,#41454c 14%,#17191d 48%,#0c0d10 70%,#3b3f46 100%);
-  box-shadow:0 4px 6px rgba(20,10,0,.55),0 1px 1px rgba(0,0,0,.6),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.75),inset 1px 0 1px rgba(255,255,255,.12),inset -1px 0 1px rgba(255,255,255,.08)}
-#wtnCard .lcd::after{content:'';position:absolute;left:16%;right:16%;top:7px;height:36%;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.04))}
-#wtnCard .lcd.sel::before{content:'';position:absolute;right:17px;top:50%;margin-top:-2px;width:0;height:0;pointer-events:none;z-index:2;
-  border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1f2b15;filter:drop-shadow(0 1px 0 rgba(255,255,255,.3))}
-#wtnCard .lcd select,#wtnCard .lcd input{display:block;width:100%;height:100%;box-sizing:border-box;margin:0;padding:0 24px;border:0;border-radius:999px;
-  -webkit-appearance:none;-moz-appearance:none;appearance:none;text-align:center;text-align-last:center;-moz-text-align-last:center;
-  font-family:'Courier New',Consolas,'Liberation Mono',monospace;font-size:16px;font-weight:800;letter-spacing:.6px;
-  color:#18240f;text-shadow:1px 1px 0 rgba(255,255,255,.22),-.5px -.5px 0 rgba(0,0,0,.18);
-  background:radial-gradient(ellipse at 50% 0%,#b4c39d 0%,rgba(180,195,157,0) 70%),linear-gradient(180deg,#8d9d76 0%,#a3b38d 50%,#97a781 100%);
-  box-shadow:inset 0 4px 6px rgba(0,0,0,.5),inset 0 -1px 2px rgba(255,255,255,.3),inset 3px 0 5px rgba(0,0,0,.2),inset -3px 0 5px rgba(0,0,0,.2)}
-#wtnCard .lcd input{padding:0 12px;-moz-appearance:textfield}
-#wtnCard .lcd select#wtnM{font-size:13.5px;letter-spacing:.2px}
-#wtnCard .lcd select#wtnD{padding:0 17px 0 7px}
-#wtnCard .lcd:has(#wtnD)::before{right:12px}
-#wtnCard .lcd input::-webkit-outer-spin-button,#wtnCard .lcd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-#wtnCard .lcd input::placeholder{color:rgba(24,36,15,.38);text-shadow:none}
-#wtnCard .lcd select option{background:#c7d3b3;color:#18240f;font-family:inherit;font-weight:700}
-#wtnCard .lcd:focus-within{box-shadow:0 0 0 3px rgba(90,150,60,.45),0 4px 6px rgba(20,10,0,.55),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.75)}
-#wtnCard .lcd select:focus,#wtnCard .lcd input:focus{outline:none;border:0;
-  background:radial-gradient(ellipse at 50% 0%,#c3d1ac 0%,rgba(195,209,172,0) 70%),linear-gradient(180deg,#98a981 0%,#aebf98 50%,#a2b28c 100%);
-  box-shadow:inset 0 4px 6px rgba(0,0,0,.5),inset 0 -1px 2px rgba(255,255,255,.3),inset 3px 0 5px rgba(0,0,0,.2),inset -3px 0 5px rgba(0,0,0,.2)}
-@media (max-width:420px){#wtnCard .lcd select{font-size:12px;padding:0 24px 0 8px;letter-spacing:0}#wtnCard .lcd select#wtnD{padding:0 15px 0 5px;font-size:14px}#wtnCard .lcd select#wtnM{font-size:12px;letter-spacing:0}#wtnCard .lcd.sel::before{right:13px}#wtnCard .lcd:has(#wtnD)::before{right:10px}#wtnCard .lcd input{font-size:15px}}
-/* hasil: layar LCD besar; tombol warna pasaran (--sl/--sd) seperti tombol hitung tasbih */
-#wtnRes{position:relative;margin-top:24px;padding:6px;border-radius:30px;
-  background:linear-gradient(180deg,#8b9098 0%,#41454c 10%,#17191d 45%,#0c0d10 75%,#3b3f46 100%);
-  box-shadow:0 4px 6px rgba(0,0,0,.6),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.75)}
-#wtnRes .lcdIn{position:relative;padding:17px 10px 15px;text-align:center;border-radius:24px;overflow:hidden;color:#18240f;
-  font-family:'Courier New',Consolas,'Liberation Mono',monospace;
-  background:radial-gradient(ellipse at 50% 0%,#b4c39d 0%,rgba(180,195,157,0) 70%),linear-gradient(180deg,#8d9d76 0%,#a3b38d 50%,#97a781 100%);
-  box-shadow:inset 0 5px 8px rgba(0,0,0,.5),inset 0 -1px 2px rgba(255,255,255,.3),inset 4px 0 6px rgba(0,0,0,.2),inset -4px 0 6px rgba(0,0,0,.2)}
-#wtnRes .lcdIn::after{content:'';position:absolute;left:12%;right:12%;top:5px;height:14%;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.02))}
-#wtnRes .rk{font-size:10.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;opacity:.72;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
-#wtnRes .rb{margin:5px 0 4px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:.5px;text-shadow:1px 1px 0 rgba(255,255,255,.22),-.5px -.5px 0 rgba(0,0,0,.2);word-break:break-word}
-#wtnRes .rd{font-size:14px;font-weight:700;letter-spacing:.4px;opacity:.85}
-#wtnRes .rd2{text-wrap:balance;margin:8px 10px 0;padding-top:7px;border-top:1px dashed rgba(24,36,15,.38);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:.2px;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
-#wtnSl{position:absolute;z-index:3;right:-8px;top:-20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease;
-  color:#fff;
-  background:radial-gradient(circle at 35% 28%,var(--sl,#c25580) 0%,var(--sd,#8a2f55) 100%);
-  box-shadow:0 0 0 3px #17191d,0 0 0 4.5px #7b818b,0 4px 6px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.4)}
-#wtnSl svg{position:relative;width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
-#wtnSl:active{transform:scale(.92)}
-#wtnSl:focus-visible{outline:2px solid #ffd60a;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){#wtnSl{transition:none}}
-#wtnSl::before{content:'';position:absolute;left:22%;right:22%;top:5px;height:30%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
-#wtnRes.err .lcdIn{padding:15px 10px}
-#wtnRes.err .rb{font-size:14px;color:#6e160c;margin:0;opacity:.95}
+#wtnCard .kertas{position:absolute;inset:calc(var(--u)*1) calc(var(--u)*4) calc(var(--u)*3);background:radial-gradient(ellipse at 50% 45%,#f8dfa6,#e3b76a 70%,#b98236);box-shadow:inset 0 0 calc(var(--u)*5) #7a4610;border-radius:calc(var(--u)*2)}
+#wtnCard .gl{position:absolute;border-radius:calc(var(--u)*4);border:1px solid #5e3408;background:linear-gradient(90deg,#8a5316,#f3d08a 35%,#fff0c4 48%,#c8913f 75%,#6e3f0c)}
+#wtnCard .gl.ki,#wtnCard .gl.ka{top:0;bottom:calc(var(--u)*2);width:calc(var(--u)*8)}
+#wtnCard .ki{left:0}#wtnCard .ka{right:0}
+#wtnCard .gl.bw{left:calc(var(--u)*3);right:calc(var(--u)*3);bottom:0;height:calc(var(--u)*7);background:linear-gradient(180deg,#8a5316,#f3d08a 30%,#fff0c4 45%,#c8913f 72%,#6e3f0c)}
+#wtnCard .gl i{position:absolute;left:12%;width:76%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#f0cd85 0 2px,#8a5316 3px 4px)}
+#wtnCard .gl i:first-child{top:-2%}#wtnCard .gl i+i{bottom:-2%}
+#wtnIsi{position:relative}
+#wtnKayu{padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*3.5);border-radius:calc(var(--u)*3);border:calc(var(--u)*.6) solid #d9a441;box-shadow:inset 0 0 calc(var(--u)*3) #1d0b01,0 3px 6px rgba(0,0,0,.5);
+  background:repeating-linear-gradient(178deg,transparent 0 7px,rgba(0,0,0,.22) 8px 9px,transparent 10px 17px),linear-gradient(180deg,#7a4318,#4a2408 55%,#6a3812)}
+#wtnHd{text-align:center;color:#fff4d8;text-shadow:0 2px 3px #000}
+#wtnHd b{display:block;font-size:calc(var(--u)*5.6);white-space:nowrap}
+#wtnHd small{display:block;font-style:italic;font-size:calc(var(--u)*3.4)}
+#wtnHd .dv{display:flex;align-items:center;gap:calc(var(--u)*2);margin:calc(var(--u)*1) calc(var(--u)*6) 0}
+#wtnHd .dv::before,#wtnHd .dv::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,#8a5a14,#ffe08a,#8a5a14)}
+#wtnHd .dv i{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d0,#e0a522 55%,#6b4506)}
+#wtnCard .wg{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:calc(var(--u)*2);margin-top:calc(var(--u)*3)}
+#wtnCard label{display:block;text-align:center;text-transform:uppercase;font-weight:700;font-size:calc(var(--u)*3.4);color:#fff4d8;margin-bottom:calc(var(--u)*1.2);text-shadow:0 2px 2px #000}
+#wtnCard .lcd{position:relative;overflow:hidden;height:calc(var(--u)*9.4);min-height:34px;border-radius:99px;border:calc(var(--u)*.7) solid #c9922c;background:linear-gradient(180deg,#fff6d8,#f1d593 60%,#d6a955);box-shadow:0 0 0 1px #3c2003,0 3px 4px rgba(0,0,0,.55)}
+#wtnCard .lcd.sel::after{content:'';position:absolute;right:calc(var(--u)*2);top:50%;margin-top:calc(var(--u)*-.7);pointer-events:none;border:calc(var(--u)*1.3) solid transparent;border-top:calc(var(--u)*1.9) solid #2a1402;border-bottom:0}
+#wtnCard select,#wtnCard input{display:block;width:100%;height:100%;border:0;margin:0;padding:0 calc(var(--u)*3.6) 0 0;background:transparent;-webkit-appearance:none;-moz-appearance:textfield;appearance:none;text-align:center;text-align-last:center;font:700 calc(var(--u)*4.4) Georgia,'Noto Serif',serif;color:#2a1402}
+#wtnCard input{padding:0}
+#wtnCard input::-webkit-inner-spin-button{-webkit-appearance:none}
+#wtnCard select#wtnM{font-size:calc(var(--u)*3.8)}
+#wtnCard option{background:#fbe9bd;font-size:16px}
+#wtnCard .lcd:focus-within{box-shadow:0 0 0 3px #ffe08a}
+#wtnRes{position:relative;margin-top:calc(var(--u)*2.5);padding:calc(var(--u)*2) calc(var(--u)*11);text-align:center;border-radius:calc(var(--u)*2);border:calc(var(--u)*.5) solid #a86f22;background:radial-gradient(ellipse,#fff0c6,#f0cf8a 75%,#cf9c4c);box-shadow:inset 0 0 calc(var(--u)*3) #a96f24,0 3px 6px rgba(70,35,0,.5)}
+#wtnRes .rk{font-weight:700;text-transform:uppercase;font-size:calc(var(--u)*3.6)}
+#wtnRes .rb{font-weight:700;white-space:nowrap;font-size:calc(var(--u)*7.4);line-height:1.3}
+#wtnRes .rd{font-size:calc(var(--u)*4.2)}
+#wtnRes .rd2{font-size:calc(var(--u)*3.6);font-weight:700;margin-top:calc(var(--u)*1);text-wrap:balance}
+#wtnRes.err .rb{font-size:calc(var(--u)*3.6);white-space:normal}
 #wtnRes.err .rk,#wtnRes.err .rd,#wtnRes.err .rd2,#wtnRes.err #wtnSl{display:none}
-@media (max-width:420px){#wtnRes .rd2{font-size:12px;margin:8px 2px 0}#wtnBody{padding:36px 22px 28px}#wtnHd{padding:0 30px}#wtnRes .rb{font-size:22px}#wtnX{right:22px}}
-/* hati pink yang bernapas */
-#wtnRes #wtnSl{background:radial-gradient(circle at 35% 28%,#ffc4e1 0%,#f0479a 48%,#a80f5c 100%);animation:wtnNapas 2.8s ease-in-out infinite}
-#wtnRes.err #wtnSl{display:none}
+#wtnX,#wtnSl{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;border:calc(var(--u)*.8) solid #e3ae45;box-shadow:0 0 0 2px #3c2003,0 4px 7px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,255,255,.4)}
+#wtnX{right:0;top:0;width:34px;height:34px;padding:0;font:700 22px/1 Arial;color:#ffe9ad;background:radial-gradient(circle at 35% 30%,#8a5520,#2b1402)}
+#wtnSl{right:calc(var(--u)*-7);top:calc(var(--u)*-3);width:calc(var(--u)*12);height:calc(var(--u)*12);color:#fff;background:radial-gradient(circle at 35% 28%,#ffc4e1,#f0479a 48%,#a80f5c);animation:wtnNapas 2.8s ease-in-out infinite}
+#wtnSl svg{width:52%;height:52%}
 @keyframes wtnNapas{0%,100%{transform:scale(1);filter:drop-shadow(0 0 1px rgba(255,90,170,.3))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px #ff5fae)}}
-#wtnCard .lcd{overflow:hidden}
-@media (prefers-reduced-motion:reduce){#wtnRes #wtnSl{animation:none}}
+#wtnCard .hias{position:absolute;z-index:3;pointer-events:none}
+#wtnCard .pena{left:0;bottom:calc(var(--u)*2);width:calc(var(--u)*21)}
+#wtnCard .kompas{right:0;bottom:calc(var(--u)*5);width:calc(var(--u)*16)}
+@media (prefers-reduced-motion:reduce){#wtnCard,#wtnSl{animation:none}}
 </style>
 
 <button type="button" id="wtnFab" aria-label="Cari hari dan pasaran Jawa dari tanggal lahir" title="Pasaran hari Jawa">
@@ -6028,29 +5983,17 @@ window.addEventListener('load',()=> setTimeout(()=>{ renderRekap(); if(panel.cla
 
 
 <div id="wtnBd" role="dialog" aria-modal="true" aria-labelledby="wtnT">
-  <div id="wtnWrap">
-    <div id="wtnCard">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-        <radialGradient id="wtnScG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d5d9df"/><stop offset=".55" stop-color="#7d838d"/><stop offset="1" stop-color="#2d3036"/></radialGradient><symbol id="wtnKr" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.4" fill="url(#wtnScG)" stroke="#050607" stroke-width="1"/><path d="M3.2 7H10.8" stroke="#16181b" stroke-width="1.6" stroke-linecap="round"/></symbol>
-      </defs></svg>
-      <svg class="kr k1" aria-hidden="true"><use href="#wtnKr"/></svg>
-      <svg class="kr k2" aria-hidden="true"><use href="#wtnKr"/></svg>
-      <svg class="kr k3" aria-hidden="true"><use href="#wtnKr"/></svg>
-      <svg class="kr k4" aria-hidden="true"><use href="#wtnKr"/></svg>
-      <div id="wtnBody">
-        <button type="button" id="wtnX" aria-label="Tutup">&times;</button>
-        <div id="wtnHd"><b id="wtnT">PASARAN HARI JAWA</b><small>Weton dari tanggal lahir</small><div class="dv" aria-hidden="true"><i></i><i class="tg"></i><i></i></div></div>
-        <div class="wg">
-          <div><label for="wtnD">Tanggal</label><div class="lcd sel"><select id="wtnD"></select></div></div>
-          <div><label for="wtnM">Bulan</label><div class="lcd sel"><select id="wtnM"></select></div></div>
-          <div><label for="wtnY">Tahun</label><div class="lcd"><input id="wtnY" type="number" inputmode="numeric" enterkeyhint="done" min="1600" max="2200" placeholder="1990"></div></div>
-        </div>
-        <div id="wtnRes" aria-live="polite">
-          <a id="wtnSl" href="https://ayamkurin000-dot.github.io/alquran4all/" target="_blank" rel="noopener noreferrer" aria-label="Buka Al-Qur'an 4 All" title="Al-Qur'an 4 All"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09C13.09 3.61 14.76 2.8 16.5 2.8 19.6 2.8 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg></a>
-          <div class="lcdIn"><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div><div class="rd2" id="wtnRh"></div></div>
-        </div>
+  <div id="wtnCard">
+    <div class="kertas"></div><div class="gl ki"><i></i><i></i></div><div class="gl ka"><i></i><i></i></div><div class="gl bw"></div>
+    <button type="button" id="wtnX" aria-label="Tutup">&times;</button>
+    <div id="wtnIsi">
+      <div id="wtnKayu">
+        <div id="wtnHd"><b id="wtnT">PASARAN HARI JAWA</b><small>Weton dari tanggal lahir</small><div class="dv" aria-hidden="true"><i></i></div></div>
+        <div class="wg"><div><label for="wtnD">Tanggal</label><div class="lcd sel"><select id="wtnD"></select></div></div><div><label for="wtnM">Bulan</label><div class="lcd sel"><select id="wtnM"></select></div></div><div><label for="wtnY">Tahun</label><div class="lcd"><input id="wtnY" type="number" inputmode="numeric" enterkeyhint="done" min="1600" max="2200" placeholder="1990"></div></div></div>
       </div>
+      <div id="wtnRes" aria-live="polite"><a id="wtnSl" href="https://ayamkurin000-dot.github.io/alquran4all/" target="_blank" rel="noopener noreferrer" aria-label="Buka Al-Qur'an 4 All" title="Al-Qur'an 4 All"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09C13.09 3.61 14.76 2.8 16.5 2.8 19.6 2.8 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg></a><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div><div class="rd2" id="wtnRh"></div></div>
     </div>
+    <svg class="hias pena" viewBox="0 0 60 100" aria-hidden="true"><path d="M2 2C30 12 44 40 34 68L28 72C8 56 0 28 2 2Z" fill="#c8953f" stroke="#5a3206"/><path d="M4 6Q27 40 34 82M10 22l12 6M13 36l14 6M19 50l12 4" stroke="#fff0c4" stroke-width="1.6" fill="none"/><path d="M28 70h18v7q10 3 10 12t-8 9H26q-8 0-8-9t10-12z" fill="#15100c" stroke="#d9a441" stroke-width="1.5"/><path d="M24 84q0-6 6-7" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/></svg><svg class="hias kompas" viewBox="0 0 60 66" aria-hidden="true"><circle cx="30" cy="7" r="5" fill="none" stroke="#b9831f" stroke-width="3"/><circle cx="30" cy="38" r="26" fill="#f6dfa4" stroke="#8a5a12" stroke-width="6"/><circle cx="30" cy="38" r="26" fill="none" stroke="#ffd77a" stroke-width="2"/><path d="M30 17l4 17 17 4-17 4-4 17-4-17-17-4 17-4z" fill="#7a4a10"/><path d="M42 26L33 41 27 35z" fill="#b3261e"/><circle cx="30" cy="38" r="3" fill="#ffe9ad"/></svg>
   </div>
 </div>
 <script>
